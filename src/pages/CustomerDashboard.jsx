@@ -1,7 +1,7 @@
 import React from 'react';
 import { Helmet } from 'react-helmet';
 import { motion } from 'framer-motion';
-import { Plus, Package, Clock, CheckCircle, Truck, LogOut, Bell } from 'lucide-react';
+import { Plus, Package, Clock, CheckCircle, Truck, LogOut, Bell, Bot } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '@/contexts/AuthContext';
@@ -147,17 +147,24 @@ const CustomerDashboard = () => {
             </Card>
           </motion.div>
 
-          {/* Create Order Button */}
+          {/* Action Buttons */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="mb-8"
+            className="mb-8 flex flex-wrap gap-4"
           >
             <Link to="/customer/create-order">
               <Button className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white">
                 <Plus className="w-4 h-4 mr-2" />
                 {t('dashboard.customer.create_order')}
+              </Button>
+            </Link>
+            
+            <Link to="/farm-bot">
+              <Button className="bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white">
+                <Bot className="w-4 h-4 mr-2" />
+                Farm Bot
               </Button>
             </Link>
           </motion.div>
