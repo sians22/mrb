@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet';
 import { motion } from 'framer-motion';
-import { Users, Package, Truck, Settings, LogOut, Bell, Plus, Edit, Trash2, DollarSign } from 'lucide-react';
+import { Users, Package, Truck, Settings, LogOut, Bell, Plus, Edit, Trash2, DollarSign, Bot } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -13,6 +13,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useOrders } from '@/contexts/OrderContext';
 import { useNotifications } from '@/contexts/NotificationContext';
 import { toast } from '@/components/ui/use-toast';
+import { Link } from 'react-router-dom';
 
 const AdminDashboard = () => {
   const { user, logout } = useAuth();
@@ -192,6 +193,13 @@ const AdminDashboard = () => {
             </div>
             
             <div className="flex items-center gap-4">
+              <Link to="/farmbot">
+                <Button variant="outline" className="bg-white/10 border-white/20 text-white hover:bg-white/20">
+                  <Bot className="w-4 h-4 mr-2" />
+                  Farm Bot
+                </Button>
+              </Link>
+              
               <div className="relative">
                 <Button variant="outline" size="icon" className="bg-white/10 border-white/20">
                   <Bell className="w-4 h-4" />
