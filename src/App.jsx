@@ -6,12 +6,13 @@
     import { AuthProvider, useAuth } from '@/contexts/AuthContext';
     import { OrderProvider } from '@/contexts/OrderContext';
     import { NotificationProvider } from '@/contexts/NotificationContext';
-    import LoginPage from '@/pages/LoginPage';
-    import CustomerDashboard from '@/pages/CustomerDashboard';
-    import CourierDashboard from '@/pages/CourierDashboard';
-    import AdminDashboard from '@/pages/AdminDashboard';
-    import CreateOrder from '@/pages/CreateOrder';
-    import LanguageSwitcher from '@/components/LanguageSwitcher';
+import LoginPage from '@/pages/LoginPage';
+import CustomerDashboard from '@/pages/CustomerDashboard';
+import CourierDashboard from '@/pages/CourierDashboard';
+import AdminDashboard from '@/pages/AdminDashboard';
+import CreateOrder from '@/pages/CreateOrder';
+import FarmBot from '@/components/FarmBot/FarmBot';
+import LanguageSwitcher from '@/components/LanguageSwitcher';
     import { useTranslation } from 'react-i18next';
     import './i18n';
     
@@ -75,6 +76,15 @@
             element={
               <ProtectedRoute allowedRoles={['admin']}>
                 <AdminDashboard />
+              </ProtectedRoute>
+            } 
+          />
+          
+          <Route 
+            path="/farmbot" 
+            element={
+              <ProtectedRoute allowedRoles={['admin', 'customer']}>
+                <FarmBot />
               </ProtectedRoute>
             } 
           />

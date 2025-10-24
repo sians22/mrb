@@ -1,7 +1,7 @@
 import React from 'react';
 import { Helmet } from 'react-helmet';
 import { motion } from 'framer-motion';
-import { Plus, Package, Clock, CheckCircle, Truck, LogOut, Bell } from 'lucide-react';
+import { Plus, Package, Clock, CheckCircle, Truck, LogOut, Bell, Bot } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '@/contexts/AuthContext';
@@ -63,6 +63,13 @@ const CustomerDashboard = () => {
             </div>
             
             <div className="flex items-center gap-4">
+              <Link to="/farmbot">
+                <Button variant="outline" className="bg-white/10 border-white/20 text-white hover:bg-white/20">
+                  <Bot className="w-4 h-4 mr-2" />
+                  Farm Bot
+                </Button>
+              </Link>
+              
               <div className="relative">
                 <Button variant="outline" size="icon" className="bg-white/10 border-white/20">
                   <Bell className="w-4 h-4" />
